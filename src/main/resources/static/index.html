@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed E-Commerce Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <!-- PROFILE ICON AT TOP -->
+    <div class="sidebar-profile">
+
+        <button type="button"
+                class="sidebar-avatar"
+                id="profileButton"
+                aria-label="Open profile">
+            PG
+        </button>
+
+        <!-- PROFILE DROPDOWN -->
+        <div class="profile-menu" id="profileMenu">
+
+            <div class="profile-menu-header">
+                <div class="profile-initials">PG</div>
+
+                <div>
+                    <h3>Poornima Gowda</h3>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+            <hr>
+
+            <p><strong>Name:</strong> Poornima Gowda</p>
+            <p><strong>Role:</strong> Administrator</p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="healthy">Active</span>
+            </p>
+
+            <button type="button" id="profileLogout">
+                ⇥ Logout
+            </button>
+
+        </div>
+    </div>
+
+    <!-- DASHBOARD BRAND -->
+    <div class="brand">
+        <div class="cart-logo">🛒</div>
+        <strong>E-Commerce<br>Dashboard</strong>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav>
+
+        <a class="nav active" href="#dashboard" data-page="dashboard">
+            <span>⌂</span> Dashboard
+        </a>
+
+        <a class="nav" href="#products" data-page="products">
+            <span>⬡</span> Products
+        </a>
+
+        <a class="nav" href="#orders" data-page="orders">
+            <span>▣</span> Orders
+        </a>
+
+        <a class="nav" href="#inventory" data-page="inventory">
+            <span>◈</span> Inventory
+        </a>
+
+        <a class="nav" href="#payments" data-page="payments">
+            <span>▤</span> Payments
+        </a>
+
+        <a class="nav" href="#monitoring" data-page="monitoring">
+            <span>◉</span> Monitoring
+        </a>
+
+        <a class="nav" href="#logs" data-page="logs">
+            <span>▦</span> Logs
+        </a>
+
+    </nav>
+
+    <!-- LOGOUT AT BOTTOM -->
+    <div class="logout" id="logoutButton">
+        ⇥ Logout
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+    <!-- HEADER -->
+    <header class="topbar">
+
+        <div>
+            <h1>
+                Distributed E-Commerce<br>
+                Order Processing System
+            </h1>
+
+            <p>Scalable <b>•</b> Reliable <b>•</b> Fault-Tolerant</p>
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD STATISTICS -->
+    <section class="stats">
+
+        <article class="stat-card blue">
+            <div class="stat-icon">⬡</div>
+            <div>
+                <label>Total Products</label>
+                <strong id="productsCount">--</strong>
+                <small class="trend">↗ Live database</small>
+            </div>
+            <div class="spark">⌁⌁⌁</div>
+        </article>
+
+        <article class="stat-card green">
+            <div class="stat-icon">🛒</div>
+            <div>
+                <label>Total Orders</label>
+                <strong id="ordersCount">--</strong>
+                <small class="trend">↗ Live database</small>
+            </div>
+            <div class="spark">⌁⌁⌁</div>
+        </article>
+
+        <article class="stat-card purple">
+            <div class="stat-icon">▣</div>
+            <div>
+                <label>Successful Payments</label>
+                <strong id="paymentsCount">--</strong>
+                <small class="trend">Confirmed orders</small>
+            </div>
+            <div class="spark">⌁⌁⌁</div>
+        </article>
+
+        <article class="stat-card orange">
+            <div class="stat-icon">⚠</div>
+            <div>
+                <label>Failed Payments</label>
+                <strong id="failedCount">0</strong>
+                <small class="trend">Simulated failures</small>
+            </div>
+            <div class="spark">⌁⌁⌁</div>
+        </article>
+
+    </section>
+
+
+    <!-- SYSTEM HEALTH AND CHART -->
+    <section class="middle">
+
+        <article class="panel health-panel">
+
+            <h2>
+                <span class="pulse">⌁</span>
+                System Health
+            </h2>
+
+            <div class="service-grid" id="services">
+
+                <div class="service">
+                    <b>Product Service</b>
+                    <strong class="healthy">● Healthy</strong>
+                    <span>CPU: 18%</span>
+                    <div class="meter"><i style="width:55%"></i></div>
+                </div>
+
+                <div class="service">
+                    <b>Order Service</b>
+                    <strong class="healthy">● Healthy</strong>
+                    <span>CPU: 22%</span>
+                    <div class="meter"><i style="width:55%"></i></div>
+                </div>
+
+                <div class="service">
+                    <b>Inventory Service</b>
+                    <strong class="healthy">● Healthy</strong>
+                    <span>CPU: 19%</span>
+                    <div class="meter"><i style="width:55%"></i></div>
+                </div>
+
+                <div class="service">
+                    <b>Payment Service</b>
+                    <strong class="healthy">● Healthy</strong>
+                    <span>CPU: 25%</span>
+                    <div class="meter"><i style="width:55%"></i></div>
+                </div>
+
+            </div>
+
+            <p id="updated">Last Updated: --</p>
+
+        </article>
+
+        <article class="panel chart-panel">
+
+            <h2>
+                <span class="chart-icon">▥</span>
+                Order Trend (Last 24 Hours)
+            </h2>
+
+            <canvas id="trendChart"></canvas>
+
+        </article>
+
+    </section>
+
+
+    <!-- RECENT ORDERS AND ORDER FLOW -->
+    <section class="bottom">
+
+        <article class="panel orders-panel">
+
+            <h2>
+                <span class="clock">◷</span>
+                Recent Orders
+            </h2>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Product</th>
+                            <th>User</th>
+                            <th>Status</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTable">
+                        <tr>
+                            <td colspan="5" class="empty">
+                                No orders yet. Place a test order below.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <a href="#orders" class="view-link" data-page="orders">
+                View All Orders →
+            </a>
+
+        </article>
+
+
+        <article class="panel flow-panel">
+
+            <h2>
+                <span class="cube">⬡</span>
+                Order Flow
+            </h2>
+
+            <div class="flow">
+
+                <div>
+                    <i class="step blue-bg">🛒</i>
+                    <b>Order<br>Placed</b>
+                </div>
+
+                <em>→</em>
+
+                <div>
+                    <i class="step green-bg">⬡</i>
+                    <b>Inventory<br>Reserved</b>
+                </div>
+
+                <em>→</em>
+
+                <div>
+                    <i class="step purple-bg">▣</i>
+                    <b>Payment<br>Processed</b>
+                </div>
+
+                <em>→</em>
+
+                <div>
+                    <i class="step success-bg">✓</i>
+                    <b>Order<br>Confirmed</b>
+                </div>
+
+            </div>
+
+            <div class="success-message">
+                <span>✓</span>
+                Your order has been successfully placed! 🎉
+            </div>
+
+            <button type="button" class="primary-btn" id="openOrder">
+                ＋ Place Test Order
+            </button>
+
+        </article>
+
+    </section>
+
+
+    <!-- ALL ORDERS PAGE -->
+    <section class="panel extra-panel"
+             id="allOrdersSection"
+             style="display:none;">
+
+        <div class="product-header">
+            <h2>All Orders</h2>
+
+            <button type="button" class="primary-btn" id="refreshOrders">
+                ↻ Refresh Orders
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Order Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="allOrdersTable">
+                    <tr>
+                        <td colspan="6" class="empty">Loading orders...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS AND INVENTORY -->
+    <section class="panel extra-panel"
+             id="productsSection"
+             style="display:none;">
+
+        <div class="product-header">
+            <h2>Products & Inventory</h2>
+
+            <button type="button" class="primary-btn" id="addProduct">
+                + Add Product
+            </button>
+        </div>
+
+        <div id="productList" class="product-list">
+            <p class="empty">Loading products...</p>
+        </div>
+
+    </section>
+
+
+    <!-- PAYMENTS MANAGEMENT -->
+    <section class="panel extra-panel"
+             id="paymentsSection"
+             style="display:none;">
+
+        <div class="product-header">
+            <h2>Payments Management</h2>
+
+            <button type="button" class="primary-btn" id="refreshPayments">
+                ↻ Refresh Payments
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>Order ID</th>
+                        <th>Amount</th>
+                        <th>Payment Status</th>
+                        <th>Payment Method</th>
+                    </tr>
+                </thead>
+
+                <tbody id="paymentsTable">
+                    <tr>
+                        <td colspan="5" class="empty">Loading payments...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+
+    <!-- MONITORING PAGE -->
+    <section class="panel extra-panel"
+             id="monitoringSection"
+             style="display:none;">
+
+        <div class="product-header">
+            <h2>System Monitoring</h2>
+
+            <button type="button" class="primary-btn" id="refreshMonitoring">
+                ↻ Refresh Monitoring
+            </button>
+        </div>
+
+        <div class="stats">
+
+            <article class="stat-card green">
+                <div>
+                    <label>System Status</label>
+                    <strong id="monitorStatus">--</strong>
+                    <small>Application health</small>
+                </div>
+            </article>
+
+            <article class="stat-card blue">
+                <div>
+                    <label>Total Orders</label>
+                    <strong id="monitorOrders">--</strong>
+                    <small>Database records</small>
+                </div>
+            </article>
+
+            <article class="stat-card purple">
+                <div>
+                    <label>Memory Used</label>
+                    <strong id="monitorMemory">--</strong>
+                    <small>JVM memory</small>
+                </div>
+            </article>
+
+            <article class="stat-card orange">
+                <div>
+                    <label>Application Uptime</label>
+                    <strong id="monitorUptime">--</strong>
+                    <small>Since application start</small>
+                </div>
+            </article>
+
+        </div>
+
+        <h2>Service Health</h2>
+
+        <div class="service-grid" id="monitorServices">
+            <p class="empty">Loading service health...</p>
+        </div>
+
+        <p id="monitorUpdated">Waiting for monitoring data...</p>
+
+    </section>
+
+
+    <!-- LOGS PAGE -->
+    <section class="panel extra-panel"
+             id="logsSection"
+             style="display:none;">
+
+        <div class="product-header">
+            <h2>Application Logs</h2>
+
+            <button type="button" class="primary-btn" id="refreshLogs">
+                ↻ Refresh Logs
+            </button>
+        </div>
+
+        <div class="product-header">
+            <input type="text" id="logSearch" placeholder="Search logs...">
+
+            <select id="logLevelFilter">
+                <option value="ALL">All Levels</option>
+                <option value="INFO">INFO</option>
+                <option value="WARNING">WARNING</option>
+                <option value="ERROR">ERROR</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Log ID</th>
+                        <th>Level</th>
+                        <th>Event</th>
+                        <th>Message</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="logsTable">
+                    <tr>
+                        <td colspan="5" class="empty">
+                            Loading application logs...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="logsMessage"></p>
+
+    </section>
+
+
+    <!-- LOGGED OUT SCREEN -->
+    <section id="logoutScreen" class="logout-screen">
+
+        <div>
+            <h1>You have logged out!</h1>
+            <p>Your dashboard session has ended.</p>
+
+            <button type="button" id="returnDashboard">
+                Return to Dashboard
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- PLACE ORDER POPUP -->
+<div class="modal-backdrop" id="modal">
+
+    <div class="modal">
+
+        <button type="button" class="close" id="closeModal">×</button>
+
+        <h2>Place a Test Order</h2>
+
+        <label for="productSelect">Product</label>
+        <select id="productSelect"></select>
+
+        <label for="quantity">Quantity</label>
+        <input id="quantity" type="number" min="1" value="1">
+
+        <label for="paymentResult">Payment Result</label>
+
+        <select id="paymentResult">
+            <option value="true">Successful</option>
+            <option value="false">Simulate Failure</option>
+        </select>
+
+        <button type="button" class="primary-btn" id="submitOrder">
+            Submit Order
+        </button>
+
+        <p id="formMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- ADD PRODUCT POPUP -->
+<div class="modal-backdrop" id="productModal">
+
+    <div class="modal">
+
+        <button type="button"
+                class="close"
+                id="closeProductModal">
+            ×
+        </button>
+
+        <h2>Add New Product</h2>
+
+        <label for="newProductName">Product Name</label>
+        <input type="text"
+               id="newProductName"
+               placeholder="Enter product name">
+
+        <label for="newProductPrice">Product Price (₹)</label>
+        <input type="number"
+               id="newProductPrice"
+               min="0.01"
+               step="0.01"
+               placeholder="Enter price">
+
+        <label for="newProductStock">Product Stock</label>
+        <input type="number"
+               id="newProductStock"
+               min="0"
+               step="1"
+               placeholder="Enter stock quantity">
+
+        <button type="button"
+                class="primary-btn"
+                id="saveProduct">
+            Save Product
+        </button>
+
+        <p id="productMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast"></div>
+
+
+<!-- LOAD JAVASCRIPT ONLY ONCE -->
+<script src="/app.js"></script>
+
+</body>
+</html>
